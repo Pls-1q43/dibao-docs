@@ -1,16 +1,16 @@
 ---
 title: API And Database Reference
-description: Dibao v0.4.1 discovery, offline synchronization, upgrade APIs, and persistence boundaries.
+description: Dibao v0.4.5 discovery, offline synchronization, upgrade APIs, and persistence boundaries.
 ---
 
-This reference follows v0.4.1 server routes and types. Successful business responses generally use a `data` wrapper, with `page` / `meta` for pagination. Business APIs require a session; writes also pass origin validation. Plugins must use allowlisted Host APIs / bridge methods, not treat core endpoints as unrestricted permissions.
+This reference follows v0.4.5 server routes and types. Successful business responses generally use a `data` wrapper, with `page` / `meta` for pagination. Business APIs require a session; writes also pass origin validation. Plugins must use allowlisted Host APIs / bridge methods, not treat core endpoints as unrestricted permissions.
 
 ## Core APIs
 
 | Endpoint | Purpose And Parameters |
 | --- | --- |
 | `GET /api/system/health` | Basic health: check `data.ok` and `data.version`, not data-upgrade completion. |
-| `GET /api/system/upgrade/status` | Authenticated core / derived upgrade status; confirm final `completed` or `not_required` with `blocking: false`. |
+| `GET /api/system/upgrade/status` | Authenticated core / derived upgrade status; confirm final `data.state` is `completed` or `not_required` with `data.blocking: false`. |
 | `GET /api/articles/:id/related` | Related preview: default 5, `limit` 1–10. |
 | `GET /api/articles/:id/related-search` | Expanded search: default 50, `limit` 1–100; `cursor` pagination; `state` is `all/unread/read/favorites/read_later`. |
 | `GET /api/articles/:id/personalized-related` | Article context combined with personal ranking: default 5, `limit` 1–10. |
@@ -35,7 +35,7 @@ Upload a `.dibao-plugin` file. New third-party plugins stay disabled until an ad
 
 ## Database And Persistence
 
-v0.4.0 adds `027_recommendation_sessions.sql`; v0.4.1 adds no core SQL migration.
+v0.4.0 adds `027_recommendation_sessions.sql`; v0.4.1 and v0.4.2 add no core SQL migration; v0.4.5 adds `028_reader_access.sql`, creating six read-access indexes.
 
 | Structure | Details |
 | --- | --- |
@@ -48,4 +48,4 @@ Do not bypass migrations by editing internal ranking or plugin tables. Back up a
 
 ## Further Reading
 
-[Developers](/en/developers/), [Plugin Development](/en/plugins/development/), [Backup And Upgrades](/en/backup-upgrade/), and [Release Notes](/en/release-notes/). Check complete routes and types in [v0.4.1 server source](https://github.com/Pls-1q43/Dibao/blob/v0.4.1/apps/server/src/app.ts) and [database source](https://github.com/Pls-1q43/Dibao/tree/v0.4.1/packages/db).
+[Developers](/en/developers/), [Plugin Development](/en/plugins/development/), [Backup And Upgrades](/en/backup-upgrade/), and [Release Notes](/en/release-notes/). Check complete routes and types in [v0.4.5 server source](https://github.com/Pls-1q43/Dibao/blob/v0.4.5/apps/server/src/app.ts) and [database source](https://github.com/Pls-1q43/Dibao/tree/v0.4.5/packages/db).

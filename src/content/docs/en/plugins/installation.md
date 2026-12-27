@@ -1,13 +1,13 @@
 ---
 title: Plugin Installation
-description: Install, update, verify signatures, and preserve Dibao 0.4 third-party plugins.
+description: Install, update, verify signatures, and preserve Dibao 0.4.5 third-party plugins.
 ---
 
-Last updated: 2026-10-11
+Last updated: 2026-12-27
 
 This guide is for Dibao administrators installing third-party plugins. In 0.4, server plugins run in isolated Node host processes and web plugins render in sandboxed iframes, but third-party server plugins are still trusted local code. Dibao does not claim hostile-code sandboxing. Install only from sources you trust.
 
-## v0.4.1 Compatibility And Desktop
+## v0.4.5 Compatibility And Desktop
 
 Bundled Daily Brief, Webhook, and Full Content Selectors remain at plugin version `0.1.1`, now with an upper compatibility bound of `<0.5.0`. They ship with official Desktop and Docker distributions. Older third-party plugins declaring `<0.4.0` become `incompatible`; authors must test and publish a compatible version.
 
@@ -15,7 +15,7 @@ Desktop backups include plugin packages, data, and keys. A `.dibao-plugin` packa
 
 ## Official And Third-Party Plugins
 
-Dibao 0.4.1 bundles [Daily Brief](/en/plugins/daily-brief/), [Webhook](/en/plugins/webhook/), and [Full Content Selectors](/en/plugins/full-content/) in the official Docker image. Official plugins do not require uploading a .dibao-plugin file and cannot be uninstalled like third-party plugins. Open Settings -> Plugins, find the official plugin, and enable it. The install flow below applies to third-party plugins.
+Dibao 0.4.5 bundles [Daily Brief](/en/plugins/daily-brief/), [Webhook](/en/plugins/webhook/), and [Full Content Selectors](/en/plugins/full-content/) in the official Docker image. Official plugins do not require uploading a .dibao-plugin file and cannot be uninstalled like third-party plugins. Open Settings -> Plugins, find the official plugin, and enable it. The install flow below applies to third-party plugins.
 
 ## Before Installing
 
@@ -63,7 +63,7 @@ When `/data` is mounted correctly, plugin packages and data survive image upgrad
 - `/data/plugins/data/<plugin-id>`
 - SQLite tables: `plugin_installs`, `plugin_capability_grants`, `plugin_settings`, `plugin_kv`, `plugin_migrations`, `plugin_update_checks`, `plugin_secrets`, `plugin_deliveries`
 
-Official Daily Brief, Webhook, and Full Content Selectors plugins are scanned from the 0.4.1 image. Third-party plugins remain in the data volume.
+Official Daily Brief, Webhook, and Full Content Selectors plugins are scanned from the 0.4.5 image. Third-party plugins remain in the data volume.
 
 ## Updates And Rollback
 

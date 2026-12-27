@@ -1,6 +1,6 @@
 ---
 title: 桌面版安装与使用
-description: 安装 Dibao v0.4.1 Windows 或 macOS 桌面版，管理后台运行、更新、备份与恢复。
+description: 安装 Dibao v0.4.5 Windows 或 macOS 桌面版，管理后台运行、更新、备份与恢复。
 ---
 
 从 `v0.4.1` 起，邸报提供独立桌面版。应用内置运行环境，无需另外安装 Node.js、Docker 或数据库；AI 服务按需配置，不捆绑模型。
@@ -9,13 +9,13 @@ description: 安装 Dibao v0.4.1 Windows 或 macOS 桌面版，管理后台运�
 
 | 系统 | 安装包 | 安装方式 |
 | --- | --- | --- |
-| Windows x64 | [EXE 安装程序](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-win-x64.exe) | 运行安装程序，安装到当前用户目录。 |
-| macOS Intel | [x64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-mac-x64.dmg) | 打开 DMG，将 Dibao 拖入“应用程序”。 |
-| macOS Apple Silicon | [arm64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-mac-arm64.dmg) | 打开 DMG，将 Dibao 拖入“应用程序”。 |
+| Windows x64 | [EXE 安装程序](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-win-x64.exe) | 运行安装程序，安装到当前用户目录。 |
+| macOS Intel | [x64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-x64.dmg) | 打开 DMG，将 Dibao 拖入“应用程序”。 |
+| macOS Apple Silicon | [arm64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-arm64.dmg) | 打开 DMG，将 Dibao 拖入“应用程序”。 |
 
-也可从 [GitHub Release](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.1) 选择安装包，无需下载 Actions 的外层 ZIP。
+也可从 [GitHub Release](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.5) 选择安装包，无需下载 Actions 的外层 ZIP。
 
-当前安装包尚未签名。Windows 可能显示未知发布者，macOS 可能阻止首次启动。只使用官方 Release 下载；macOS 可在“系统设置 → 隐私与安全性”中确认打开，不要关闭系统安全校验。组织管理策略仍可能禁止运行。
+Windows 安装包没有发布者签名；macOS 版自 v0.4.2 起带有完整性签名，但没有 Developer ID 签名和 Apple 公证，系统仍可能拦截首次启动。只使用官方 Release 下载；macOS 可在“系统设置 → 隐私与安全性”中确认打开，不要关闭系统安全校验。组织管理策略仍可能禁止运行。
 
 ## 首次使用
 
@@ -29,7 +29,7 @@ description: 安装 Dibao v0.4.1 Windows 或 macOS 桌面版，管理后台运�
 
 关闭窗口会继续抓取订阅源。通过系统托盘或菜单栏的 `Open Dibao` 重新打开；选择“退出 / Quit”才完全停止。
 
-“设置 → 关于 → 登录系统时在后台启动”默认关闭。启用后，登录系统只在后台运行，不弹出阅读器。手动启动或备份恢复后的重启仍显示窗口。未签名 macOS 版的登录项注册可能失败。
+“设置 → 关于 → 登录系统时在后台启动”默认关闭。macOS 可能无法注册登录项。注册成功并启用后，登录系统时只在后台运行，不弹出阅读器。手动启动或备份恢复后的重启仍显示窗口。
 
 ## 离线阅读
 
@@ -55,6 +55,14 @@ description: 安装 Dibao v0.4.1 Windows 或 macOS 桌面版，管理后台运�
 “数据备份与恢复”支持手动创建备份、按时间选择恢复点并查看结果。操作需要确认和重启；恢复前另存当前数据，恢复点之后的改动会回退。没有有效备份时，恢复按钮不可用。
 
 自动升级备份保留最近三份成功记录；手动备份和恢复前快照不会自动删除。备份只在本机，建议完全退出后另存整个数据根目录到其他存储介质，不要只复制 SQLite 主文件或遗漏插件密钥。
+
+## 网络代理
+
+v0.4.2 起，Desktop 的“设置 → 基础 → 网络代理”可选择跟随系统代理、不使用代理或手动配置，支持 HTTP、HTTPS 和 SOCKS5。Clash／FlClash 未开启 TUN 时，可手动填写实际的 HTTP／Mixed 监听地址（例如 `http://127.0.0.1:7890`）。
+
+保存后立即用于后台 Provider、抓取、外部资源和更新请求；“测试连接”检测的是后台到 Google HTTPS 204 的连接，不是 Provider 本身。本地阅读始终直连，代理不可用也不妨碍阅读本地文章；不会修改系统代理设置。
+
+如果 DNS 返回 `198.18.0.0/15` Fake-IP，Desktop 会沿所选路线用 Cloudflare DoH 查询真实公网地址，只发送域名。私网保护与证书校验保持启用。代理认证、SOCKS4 暂不支持。此设置只在 Desktop 中显示，不影响 Docker／网页／PWA。
 
 ## 常见问题
 

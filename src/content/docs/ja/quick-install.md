@@ -1,6 +1,6 @@
 ---
 title: クイックインストール
-description: Desktop または Docker Compose で Dibao v0.4.1 を導入する。
+description: Desktop または Docker Compose で Dibao v0.4.5 を導入する。
 ---
 
 ## Desktop と Docker
@@ -24,7 +24,7 @@ services:
       DIBAO_HOST: 0.0.0.0
       DIBAO_PORT: "8080"
       DIBAO_DATABASE_PATH: /data/dibao.sqlite
-      DIBAO_COOKIE_SECURE: "false"
+      DIBAO_COOKIE_SECURE: "auto"
       DIBAO_SQLITE_JOURNAL_MODE: DELETE
     volumes:
       - ./data:/data
@@ -63,13 +63,8 @@ repository の `compose.yaml` は local image を build するため、開発や
 
 ## HTTPS と Cookie
 
-local `localhost` または `127.0.0.1` では `DIBAO_COOKIE_SECURE=false` のままで構いません。HTTPS reverse proxy の後ろで動かす場合は次を設定します。
-
-```yaml
-environment:
-  DIBAO_COOKIE_SECURE: "true"
-```
+`DIBAO_COOKIE_SECURE=auto` のままにします。Dibao は直接接続時のプロトコルか、リバースプロキシが渡す `X-Forwarded-Proto` に応じて Cookie の `Secure` 属性を設定します。ブラウザーから HTTPS で接続する場合は、プロキシがこのヘッダーに `https` を設定していることを確認してください。
 
 ## Background worker
 
-v0.4.1 の既定 entrypoint は HTTP process と独立 worker process を起動します。worker は feed refresh、embedding、ranking、plugin task、full-content background work を処理します。独自 Compose では `DIBAO_SQLITE_JOURNAL_MODE: DELETE` を維持し、Docker process 間の bind mount + SQLite WAL visibility 問題を避けてください。
+v0.4.5 では既定で HTTP プロセスと独立したワーカーが起動します。ワーカーはフィードの更新、埋め込みの生成、おすすめの並べ替え、プラグインのタスク、本文取得を担当します。バインドマウントを使うと、プロセス間で SQLite の WAL の変更が見えない場合があります。独自の Compose ファイルでも `DIBAO_SQLITE_JOURNAL_MODE: DELETE` を維持してください。

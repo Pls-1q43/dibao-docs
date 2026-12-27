@@ -1,16 +1,16 @@
 ---
 title: API 与数据库参考
-description: Dibao v0.4.1 的阅读发现、离线同步、升级接口与数据库边界。
+description: Dibao v0.4.5 的阅读发现、离线同步、升级接口与数据库边界。
 ---
 
-本页按 v0.4.1 服务端路由与类型整理。成功业务响应通常包装在 `data` 中，分页还可有 `page` / `meta`。业务接口需要登录；写请求还需通过来源校验。插件请使用白名单 Host API / bridge，不要把核心接口当作可任意访问的插件权限。
+本页按 v0.4.5 服务端路由与类型整理。成功业务响应通常包装在 `data` 中，分页还可有 `page` / `meta`。业务接口需要登录；写请求还需通过来源校验。插件请使用白名单 Host API / bridge，不要把核心接口当作可任意访问的插件权限。
 
 ## 核心接口
 
 | 接口 | 用途与参数 |
 | --- | --- |
 | `GET /api/system/health` | 基础健康：检查 `data.ok` 和 `data.version`。不表示数据升级结束。 |
-| `GET /api/system/upgrade/status` | 登录后读取 core / 派生升级状态；最终确认 `completed` 或 `not_required`，且 `blocking: false`。 |
+| `GET /api/system/upgrade/status` | 登录后读取 core / 派生升级状态；最终确认 `data.state` 为 `completed` 或 `not_required`，且 `data.blocking: false`。 |
 | `GET /api/articles/:id/related` | 相关文章预览，默认 5，`limit` 范围 1–10。 |
 | `GET /api/articles/:id/related-search` | 扩展搜索，默认 50，`limit` 范围 1–100；`cursor` 分页，`state` 为 `all/unread/read/favorites/read_later`。 |
 | `GET /api/articles/:id/personalized-related` | 当前文章与个人推荐结合，默认 5，`limit` 范围 1–10。 |
@@ -35,7 +35,7 @@ description: Dibao v0.4.1 的阅读发现、离线同步、升级接口与数据
 
 ## 数据库与持久化
 
-v0.4.0 新增 `027_recommendation_sessions.sql`；v0.4.1 没有新增 core SQL migration。
+v0.4.0 新增 `027_recommendation_sessions.sql`；v0.4.1 和 v0.4.2 没有新增 core SQL migration；v0.4.5 新增 `028_reader_access.sql`，创建六个读访问索引。
 
 | 结构 | 说明 |
 | --- | --- |
@@ -48,4 +48,4 @@ v0.4.0 新增 `027_recommendation_sessions.sql`；v0.4.1 没有新增 core SQL m
 
 ## 进一步阅读
 
-[开发者文档](/zh/developers/)、[插件开发](/zh/plugins/development/)、[备份升级](/zh/backup-upgrade/)、[发布说明](/zh/release-notes/)。完整路由与类型可在 [v0.4.1 服务端源码](https://github.com/Pls-1q43/Dibao/blob/v0.4.1/apps/server/src/app.ts) 和 [数据库源码](https://github.com/Pls-1q43/Dibao/tree/v0.4.1/packages/db) 核对。
+[开发者文档](/zh/developers/)、[插件开发](/zh/plugins/development/)、[备份升级](/zh/backup-upgrade/)、[发布说明](/zh/release-notes/)。完整路由与类型可在 [v0.4.5 服务端源码](https://github.com/Pls-1q43/Dibao/blob/v0.4.5/apps/server/src/app.ts) 和 [数据库源码](https://github.com/Pls-1q43/Dibao/tree/v0.4.5/packages/db) 核对。

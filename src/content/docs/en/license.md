@@ -39,4 +39,4 @@ That specific release automatically converts to Apache-2.0 at its Change Date.
 
 ## What About The Main Branch?
 
-`main` is a development branch and may contain TODO dates or unreleased parameters. Release Date, Change Date, and the legal snapshot are frozen in each release tag's `LICENSE.md`.
+`main` tracks the latest complete release. The `LICENSE.md` in each release tag records the terms for that version. The [v0.4.5 license](https://github.com/Pls-1q43/Dibao/blob/v0.4.5/LICENSE.md) lists 2026-12-26 as the Release Date and 2030-12-26 as the Change Date.

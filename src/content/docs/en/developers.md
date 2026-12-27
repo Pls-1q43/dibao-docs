@@ -1,9 +1,9 @@
 ---
 title: Developer Documentation
-description: Dibao v0.4.1 core, Desktop, offline reading, APIs, migrations, and plugin development.
+description: Dibao v0.4.5 core, Desktop, offline reading, APIs, migrations, and plugin development.
 ---
 
-The public release is `v0.4.1`, corresponding to the main project's complete release on `main`. Follow the repository's current version-line and release rules when choosing development branches; older 0.2 / 0.3 guidance does not establish current release state.
+The public release is `v0.4.5`, corresponding to the main project's complete release on `main`. Follow the repository's current version-line and release rules when choosing development branches; older 0.2 / 0.3 guidance does not establish current release state.
 
 ## Repository Structure
 
@@ -39,9 +39,9 @@ Use `npm run dev:server` and `npm run dev:web` for development. Desktop uses `np
 
 Do not remove or rewrite shipped migrations. Core migrations use the visible blocking upgrade flow; required derived-data rebuilds keep progress visible and restore normal APIs only after success, then remove obsolete contexts.
 
-v0.4.0 adds the recommendation-session migration and reuses existing embeddings for derived upgrades. v0.4.1 adds no SQL migration or mandatory rebuild. Recomputations that incur embedding costs require an explicit user decision.
+v0.4.0 adds the recommendation-session migration and reuses existing embeddings for derived upgrades. v0.4.1 and v0.4.2 add no SQL migration or mandatory rebuild; v0.4.5 adds `028_reader_access.sql`, creating six indexes only. Recomputations that incur embedding costs require an explicit user decision.
 
-Formal releases provide Windows x64 EXE, Intel / Apple Silicon DMG, and Docker amd64 / arm64 from the same version and commit. Validation covers fresh installation, installed upgrades, backup/recovery, and platform permissions. Current desktop packages are unsigned; Mac uses manual app replacement.
+Formal releases provide Windows x64 EXE, Intel / Apple Silicon DMG, and Docker amd64 / arm64 from the same version and commit. Validation covers fresh installation, installed upgrades, backup/recovery, and platform permissions. Windows installers have no publisher signature. The macOS app has an integrity signature but no Developer ID signature or Apple notarization. Replace the app manually to update it on macOS.
 
 ## Plugins And APIs
 
@@ -51,4 +51,4 @@ Frontend isolation is not hostile server-code sandboxing. Desktop privileges bel
 
 ## Implementation Sources
 
-Check `apps/server/src/app.ts`, `reader-discovery-service.ts`, `apps/web/src/api.ts`, `packages/db/migrations`, `packages/plugin-sdk/src/index.ts`, and `apps/desktop/src`. Full engineering source: [v0.4.1 source](https://github.com/Pls-1q43/Dibao/tree/v0.4.1).
+Check `apps/server/src/app.ts`, `reader-discovery-service.ts`, `apps/web/src/api.ts`, `packages/db/migrations`, `packages/plugin-sdk/src/index.ts`, and `apps/desktop/src`. Full engineering source: [v0.4.5 source](https://github.com/Pls-1q43/Dibao/tree/v0.4.5).

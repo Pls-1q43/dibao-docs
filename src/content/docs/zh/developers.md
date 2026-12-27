@@ -1,9 +1,9 @@
 ---
 title: 开发者文档
-description: Dibao v0.4.1 核心、桌面、离线阅读、API、数据迁移与插件开发入口。
+description: Dibao v0.4.5 核心、桌面、离线阅读、API、数据迁移与插件开发入口。
 ---
 
-当前公开版本是 `v0.4.1`，对应主项目 `main` 的完整发布状态。开发时根据仓库实时版本线和发布规则选择分支；旧指南中的 0.2 / 0.3 分支说明不能当作当前发布状态。
+当前公开版本是 `v0.4.5`，对应主项目 `main` 的完整发布状态。开发时根据仓库实时版本线和发布规则选择分支；旧指南中的 0.2 / 0.3 分支说明不能当作当前发布状态。
 
 ## 仓库结构
 
@@ -39,9 +39,9 @@ git diff --check
 
 已发布 migration 不得删除或改写。core migration 使用应用内用户可见的阻塞升级入口；需要重建推荐派生数据时继续显示进度，成功后再恢复业务并清理旧上下文。
 
-v0.4.0 增加推荐会话 migration，派生升级复用已有 embeddings。v0.4.1 不新增 SQL migration 或强制重建。涉及额外 embedding 成本的重算必须让用户明确决定。
+v0.4.0 增加推荐会话 migration，派生升级复用已有 embeddings。v0.4.1 与 v0.4.2 不新增 SQL migration 或强制重建；v0.4.5 新增 `028_reader_access.sql`，只创建六个索引。涉及额外 embedding 成本的重算必须让用户明确决定。
 
-正式发布提供同一提交版本的 Windows x64 EXE、Intel / Apple Silicon DMG 和 Docker amd64 / arm64 镜像。验收需包含安装、旧版升级、备份恢复和平台权限边界；当前桌面包未签名，Mac 手动替换应用。
+正式发布提供同一提交版本的 Windows x64 EXE、Intel / Apple Silicon DMG 和 Docker amd64 / arm64 镜像。验收需包含安装、旧版升级、备份恢复和平台权限边界。Windows 安装包没有发布者签名。macOS 版有完整性签名，没有 Developer ID 签名或 Apple 公证，更新时需手动替换应用。
 
 ## 插件与接口
 
@@ -51,4 +51,4 @@ v0.4.0 增加推荐会话 migration，派生升级复用已有 embeddings。v0.4
 
 ## 实现依据
 
-以当前实现为准：`apps/server/src/app.ts`、`reader-discovery-service.ts`、`apps/web/src/api.ts`、`packages/db/migrations`、`packages/plugin-sdk/src/index.ts` 和 `apps/desktop/src`。完整工程源码见 [v0.4.1 源码](https://github.com/Pls-1q43/Dibao/tree/v0.4.1)。
+以当前实现为准：`apps/server/src/app.ts`、`reader-discovery-service.ts`、`apps/web/src/api.ts`、`packages/db/migrations`、`packages/plugin-sdk/src/index.ts` 和 `apps/desktop/src`。完整工程源码见 [v0.4.5 源码](https://github.com/Pls-1q43/Dibao/tree/v0.4.5)。

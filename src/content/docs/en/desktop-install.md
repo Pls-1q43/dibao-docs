@@ -1,6 +1,6 @@
 ---
 title: Desktop Installation
-description: Install Dibao v0.4.1 on Windows or macOS and manage background operation, updates, backups, and recovery.
+description: Install Dibao v0.4.5 on Windows or macOS and manage background operation, updates, backups, and recovery.
 ---
 
 Dibao provides standalone desktop apps starting with `v0.4.1`. The runtime is bundled; Node.js, Docker, and a separate database installation are not required. AI configuration is optional and models are not bundled.
@@ -9,13 +9,13 @@ Dibao provides standalone desktop apps starting with `v0.4.1`. The runtime is bu
 
 | Platform | Installer | Installation |
 | --- | --- | --- |
-| Windows x64 | [EXE installer](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-win-x64.exe) | Run the installer for the current user. |
-| Intel Mac | [x64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-mac-x64.dmg) | Open the DMG and drag Dibao into Applications. |
-| Apple Silicon Mac | [arm64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-mac-arm64.dmg) | Open the DMG and drag Dibao into Applications. |
+| Windows x64 | [EXE installer](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-win-x64.exe) | Run the installer for the current user. |
+| Intel Mac | [x64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-x64.dmg) | Open the DMG and drag Dibao into Applications. |
+| Apple Silicon Mac | [arm64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-arm64.dmg) | Open the DMG and drag Dibao into Applications. |
 
-The [GitHub Release](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.1) provides direct installers; the outer Actions ZIP is not needed.
+The [GitHub Release](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.5) provides direct installers; the outer Actions ZIP is not needed.
 
-Current installers are unsigned. Windows may show an unknown publisher and macOS may block first launch. Use only official Release downloads. On macOS, review the launch in System Settings → Privacy & Security without disabling system security checks. Managed-device policies may still prohibit it.
+Windows installers have no publisher signature. Since v0.4.2, macOS builds have carried an integrity signature, but there is no Developer ID signature or Apple notarization and macOS may still block first launch. Use only official Release downloads. On macOS, review the launch in System Settings → Privacy & Security without disabling system security checks. Managed-device policies may still prohibit it.
 
 ## First Run
 
@@ -29,7 +29,7 @@ Current installers are unsigned. Windows may show an unknown publisher and macOS
 
 Closing the window keeps feed fetching active. Choose `Open Dibao` in the system tray or menu bar to reopen it; Quit stops the app completely.
 
-Settings → About → Start in the background at login is off by default. Once enabled, login starts the app without opening the reader. Manual launches and backup/recovery restarts still show a window. Unsigned macOS builds may fail to register login items.
+Settings → About → Start in the background at login is off by default. Registration of the login item can fail on macOS. Once enabled and registered, Dibao runs in the background at login without opening the reader. Manual launches and restarts after backup or recovery still show a window.
 
 ## Offline Reading
 
@@ -55,6 +55,14 @@ Open the folder from Settings → About. `data` contains the database, plugin da
 Backup and recovery supports manual backups, dated restore-point selection, and operation results. Actions require confirmation and restart. Recovery saves current data separately first, but changes after the restore point are rolled back. Restore is disabled when no valid backup is available.
 
 The three most recent successful upgrade backups are retained; manual backups and pre-restore snapshots are not automatically deleted. Backups stay on this computer. Quit fully before copying the entire data root to another storage device; copying only SQLite's main file or omitting plugin keys is insufficient.
+
+## Network proxy
+
+Since v0.4.2, Desktop Settings > Basic > Network Proxy offers Use system proxy, No proxy and Manual configuration with HTTP, HTTPS and SOCKS5. Without TUN, enter Clash/FlClash's actual HTTP/Mixed listener (for example `http://127.0.0.1:7890`).
+
+Saving applies the route to Provider requests, background fetching, external resources and updates. Test connection checks the background process's HTTPS 204 connection to Google, not the Provider itself. Local reading always stays direct and works even if the proxy fails; Dibao does not change OS proxy settings.
+
+When DNS returns a Fake-IP in `198.18.0.0/15`, Desktop queries real public addresses through Cloudflare DoH on the selected route and sends only the domain. Private-network protection and certificate checks stay enabled. Proxy authentication and SOCKS4 are unsupported. These settings appear only in Desktop and do not affect Docker, Web or PWA.
 
 ## Troubleshooting
 

@@ -1,15 +1,15 @@
 ---
 title: Plugin Development
-description: Dibao 0.4 plugin manifest, localization, full-content extractors, Host API, iframe bridge, packaging, signing, and release checks.
+description: Dibao 0.4.5 plugin manifest, localization, full-content extractors, Host API, iframe bridge, packaging, signing, and release checks.
 ---
 
-Last updated: 2026-10-11
+Last updated: 2026-12-27
 
 This guide is for third-party plugin developers. Dibao 0.4 is an ecosystem-platform release for trusted administrator-installed plugins. Plugins can extend server tasks, hooks, settings pages, web UI, and full-content extractors, but they are trusted local code. Dibao 0.4 does not claim to safely run arbitrary malicious code.
 
 ## v0.4 Runtime Boundaries
 
-This guide follows v0.4.1 implementation and `packages/plugin-sdk`; core plugin contracts carry over from 0.3. All three official plugins remain at `0.1.1` with an upper compatibility bound of `<0.5.0`. Set third-party compatibility based on tests, not just a changed manifest range.
+This guide follows the v0.4.5 implementation and `packages/plugin-sdk`; core plugin contracts carry over from 0.3. All three official plugins remain at `0.1.1` with an upper compatibility bound of `<0.5.0`. Set third-party compatibility based on tests, not just a changed manifest range.
 
 Desktop and Docker share server plugin contracts. Desktop privileges are not exposed to plugin iframes: do not use `window.dibaoDesktop` or invoke update, backup, or filesystem privileges from external pages. Web / PWA offline caches do not provide server plugin APIs, and disconnected delivery cannot be guaranteed.
 
@@ -235,7 +235,7 @@ With `/data` mounted, these survive image upgrades:
 - `/data/plugins/data/<plugin-id>`
 - SQLite tables: `plugin_installs`, `plugin_capability_grants`, `plugin_settings`, `plugin_kv`, `plugin_migrations`, `plugin_update_checks`, `plugin_secrets`, `plugin_deliveries`
 
-Official Daily Brief, Webhook, and Full Content Selectors plugins are scanned from the bundled 0.4.1 image. Third-party plugins remain in the data volume.
+Official Daily Brief, Webhook, and Full Content Selectors plugins are scanned from the bundled 0.4.5 image. Third-party plugins remain in the data volume.
 
 ## Updates And Rollback
 

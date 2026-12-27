@@ -1,13 +1,13 @@
 ---
 title: 插件安装
-description: 安装、更新、签名验证和持久化 Dibao 0.4 第三方插件。
+description: 安装、更新、签名验证和持久化 Dibao 0.4.5 第三方插件。
 ---
 
-Last updated: 2026-10-11
+Last updated: 2026-12-27
 
 本文面向安装第三方插件的邸报管理员。0.4 插件会在独立 Node host 进程中运行，并使用 sandboxed iframe 展示 Web UI；但第三方服务端插件仍是可信本地代码，不是任意恶意代码沙箱。只安装你信任的来源。
 
-## v0.4.1 兼容与桌面版
+## v0.4.5 兼容与桌面版
 
 Daily Brief、Webhook 和 Full Content Selectors 的内置版本仍为 `0.1.1`，兼容上限现为 `<0.5.0`，随官方桌面版和 Docker 分发。旧第三方插件若声明 `<0.4.0`，升级后会显示 `incompatible`；需由作者验证后发布兼容版本。
 
@@ -15,7 +15,7 @@ Daily Brief、Webhook 和 Full Content Selectors 的内置版本仍为 `0.1.1`�
 
 ## 官方插件与第三方插件
 
-Dibao 0.4.1 随官方 Docker 镜像携带 [Daily Brief](/zh/plugins/daily-brief/)、[Webhook](/zh/plugins/webhook/) 和 [Full Content Selectors](/zh/plugins/full-content/)。官方插件不需要上传 .dibao-plugin，也不能像第三方插件一样卸载；打开设置页的 插件 Tab，找到官方插件并启用即可。本页后续安装步骤只适用于第三方插件。
+Dibao 0.4.5 官方 Docker 镜像内置 [Daily Brief](/zh/plugins/daily-brief/)、[Webhook](/zh/plugins/webhook/) 和 [Full Content Selectors](/zh/plugins/full-content/)。官方插件不需要上传 .dibao-plugin，也不能像第三方插件一样卸载；在设置页的插件列表中找到它们并启用即可。本页后续安装步骤只适用于第三方插件。
 
 ## 安装前检查
 
@@ -63,7 +63,7 @@ URL metadata 建议包含：
 - `/data/plugins/data/<plugin-id>`
 - SQLite 表：`plugin_installs`、`plugin_capability_grants`、`plugin_settings`、`plugin_kv`、`plugin_migrations`、`plugin_update_checks`、`plugin_secrets`、`plugin_deliveries`
 
-官方 Daily Brief、Webhook 和 Full Content Selectors 随 0.4.1 镜像扫描；第三方插件保存在数据卷中。
+启动时，邸报从 0.4.5 镜像中读取 Daily Brief、Webhook 和 Full Content Selectors。第三方插件保存在数据卷中。
 
 ## 更新和回滚
 

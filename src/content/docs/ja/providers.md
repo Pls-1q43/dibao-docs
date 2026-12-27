@@ -46,4 +46,4 @@ ollama pull bge-m3
 
 Model や dimension を変更した場合、embedding は再生成が必要です。Dibao は読書データを保持しますが、異なる model の vector はそのまま混在できません。Provider が利用できない場合でも RSS reader としては使えますが、推薦は基本的な並び順に戻ります。
 
-現在の接口：[SiliconFlow Embeddings](https://siliconflow.readme.io/reference/createembedding)、[Gemini OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai)、[Gemini 料金](https://ai.google.dev/gemini-api/docs/pricing)。
+API と料金の参考資料：[SiliconFlow Embeddings](https://siliconflow.readme.io/reference/createembedding)、[Gemini OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai)、[Gemini 料金](https://ai.google.dev/gemini-api/docs/pricing)。

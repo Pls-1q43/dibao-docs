@@ -3,7 +3,11 @@ title: Reading And Related Articles
 description: Understand Dibao v0.4 related articles, suggestions after likes, pagination, and article states.
 ---
 
-Dibao ranks and discovers articles only inside your subscribed RSS / Atom feeds. Current `v0.4.1` includes v0.4 reader discovery.
+Dibao ranks and discovers articles only inside your subscribed RSS / Atom feeds. Current `v0.4.5` includes v0.4 reader discovery.
+
+## Wide-screen reading
+
+On wide desktop screens, the default view keeps navigation, the article list and the article detail in three columns. Collapse the sidebar or use the expand button in the detail column for centered, immersive reading. Move between the previous and next article and press Esc to return to the list with the selected article and scroll position preserved.
 
 ## Related Articles And More
 

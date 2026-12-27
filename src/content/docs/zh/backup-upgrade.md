@@ -1,9 +1,9 @@
 ---
 title: 备份与升级
-description: 备份 Dibao v0.4.1 桌面或 Docker 数据，完成升级、验证迁移并安全恢复。
+description: 备份 Dibao v0.4.5 桌面或 Docker 数据，完成升级、验证迁移并安全恢复。
 ---
 
-当前推荐版本为 `v0.4.1`。升级前先同步每个网页 / PWA 客户端的离线操作；服务器备份不包含尚未同步到服务器的操作。
+当前推荐版本为 `v0.4.5`。升级前先同步每个网页 / PWA 客户端的离线操作；服务器备份不包含尚未同步到服务器的操作。
 
 ## 桌面版
 
@@ -15,12 +15,14 @@ Windows 在确认下载后选择“重启并更新”；macOS 完全退出后用
 
 ## Docker 完整备份
 
-默认挂载为 `./data:/data`，数据库为 `/data/dibao.sqlite`。备份整个数据目录，而不是只复制主 SQLite 文件。命名 volume 或其他挂载路径请按实际配置备份。
+默认挂载为 `./data:/data`，数据库是 `/data/dibao.sqlite`。先停止所有写入，备份整个目录，包括仍在的 `-wal`、`-shm` 和 `-journal` 文件、插件数据及密钥。下例仅适用于默认挂载。使用命名卷或其他路径时，请备份实际挂载的 `/data`。
 
 ```bash
-docker compose stop
-tar czf "dibao-data-before-v0.4.1-$(date +%Y%m%d-%H%M%S).tgz" -C data .
+docker compose stop && \
+  tar czf "dibao-data-before-v0.4.5-$(date +%Y%m%d-%H%M%S).tgz" -C data .
 ```
+
+确认备份可读，并在独立的空目录中试恢复。大库建索引需要额外的时间和可用磁盘空间。先留足余量，确保同一数据卷只运行一个邸报实例。
 
 保存备份后，确认 `compose.yaml` 使用以下镜像；已经使用 `latest` 时无需修改配置：
 
@@ -38,8 +40,8 @@ docker compose ps
 
 ## 验证升级完成
 
-1. 打开 `http://localhost:8080/api/system/health`，确认响应里的 `data.ok: true`，并确认 `data.version` 与本次拉取的稳定版一致（当前为 `"0.4.1"`）。
-2. 登录后访问 `/api/system/upgrade/status`，确认最终为 `completed` 或 `not_required`，且 `data.blocking: false`。
+1. 打开 `http://localhost:8080/api/system/health`，确认响应里的 `data.ok: true`，并确认 `data.version` 与本次拉取的稳定版一致（当前为 `"0.4.5"`）。
+2. 登录后访问 `/api/system/upgrade/status`，确认最终的 `data.state` 为 `completed` 或 `not_required`，且 `data.blocking: false`。
 3. 确认升级页面退出，可以正常阅读并执行操作。
 
 健康接口成功只表示基础服务正常，不证明数据升级已完成。
@@ -48,9 +50,11 @@ docker compose ps
 
 | 升级路径 | 影响 |
 | --- | --- |
+| v0.4.2 → v0.4.5 | 新增 `028_reader_access.sql`，创建六个读访问索引；不重算 embeddings。 |
+| v0.4.1 → v0.4.2 | 没有新增 SQL 迁移或强制派生重建，不重算 embeddings。 |
 | v0.4.0 → v0.4.1 | 没有新增 core SQL migration 或强制派生重建，不重算 embeddings。 |
 | v0.3.1 → v0.4.1 | 自动补齐 `027_recommendation_sessions.sql`，建立稳定推荐会话表，并按需要执行推荐数据升级。 |
-| 更早版本 → v0.4.1 | 先应用此前所有未执行的历史迁移，再执行需要的数据升级。 |
+| 更早版本 → v0.4.5 | 先应用此前所有未执行的历史迁移，再执行需要的数据升级。 |
 
 需要升级推荐数据的现有库会自动进入阻塞式升级页，重放行为、重建画像和派生数据、重算符合条件的推荐，成功后清理旧上下文并恢复普通功能。耗时取决于数据和设备；失败可以在页面重试，不要删除升级标记绕过。
 
@@ -58,6 +62,8 @@ v0.4 数据升级复用已有向量，不为历史文章重新调用 embedding �
 
 ## 回滚
 
-先停止新版本，保留失败现场，然后在干净目录或新 volume 恢复升级前完整备份，再使用对应旧镜像和原挂载启动。不要让旧版直接读取新版数据库，也不要把备份覆盖到仍有新 WAL 文件的目录。
+1. 先停新版，另存当前完整数据目录。升级后新增的操作不会随旧备份恢复，先核对并保留这些增量，不要覆盖现场。
+2. 把升级前的完整备份恢复到独立的空目录或新卷，验证数据库可读，核对订阅、阅读记录和插件数据。不要混入新版的 WAL 文件。
+3. 将旧镜像的 `/data` 指向刚验证的恢复卷或目录。确认挂载无误、新版已停，再启动旧版。不要让旧版直接读取新版数据库。
 
 桌面版同样需先恢复对应旧数据，不能只换旧应用。恢复会失去备份之后的更改；插件包、数据和密钥应一起恢复。

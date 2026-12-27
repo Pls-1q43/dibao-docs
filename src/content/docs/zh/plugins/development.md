@@ -1,15 +1,15 @@
 ---
 title: 插件开发
-description: Dibao 0.4 插件 manifest、本地化、全文抓取器、Host API、iframe bridge、打包签名和发布检查清单。
+description: Dibao 0.4.5 插件 manifest、本地化、全文抓取器、Host API、iframe bridge、打包签名和发布检查清单。
 ---
 
-Last updated: 2026-10-11
+Last updated: 2026-12-27
 
 本文面向第三方插件开发者。邸报 0.4 的插件系统定位是“可信管理员安装的生态平台版”：插件可以扩展服务端任务、Hook、设置页、Web UI 和全文抓取器，但仍是可信本地代码，不承诺能安全运行任意恶意代码。
 
 ## v0.4 运行边界
 
-本页 API 以 v0.4.1 实现与 `packages/plugin-sdk` 为准；核心插件合约沿用 0.3。官方三个插件仍为 `0.1.1`，兼容上限为 `<0.5.0`。第三方插件应根据实际测试填写兼容范围，不要只改版本声明。
+本页 API 以 v0.4.5 实现与 `packages/plugin-sdk` 为准；核心插件合约沿用 0.3。官方三个插件仍为 `0.1.1`，兼容上限为 `<0.5.0`。第三方插件应根据实际测试填写兼容范围，不要只改版本声明。
 
 Desktop 和 Docker 共用插件服务端合约。桌面 UI 的本机权限不向插件 iframe 开放；不要访问 `window.dibaoDesktop` 或从外部页面调用桌面更新、备份和文件权限。Web / PWA 离线缓存不提供服务端插件 API，网络投递在断网时也不可保证成功。
 
@@ -91,7 +91,7 @@ Desktop 和 Docker 共用插件服务端合约。桌面 UI 的本机权限不向
 
 ## Capabilities
 
-0.3 支持：
+支持的能力：
 
 ```text
 articles:read
@@ -250,7 +250,7 @@ node packages/plugin-cli/dist/index.js sign my-plugin.dibao-plugin \
 - `/data/plugins/data/<plugin-id>`
 - SQLite 表：`plugin_installs`、`plugin_capability_grants`、`plugin_settings`、`plugin_kv`、`plugin_migrations`、`plugin_update_checks`、`plugin_secrets`、`plugin_deliveries`
 
-官方 Daily Brief、Webhook 和 Full Content Selectors 插件随 0.4.1 镜像扫描；第三方插件保留在数据卷中。
+启动时，邸报从 0.4.5 镜像中读取 Daily Brief、Webhook 和 Full Content Selectors。第三方插件保存在数据卷中。
 
 ## 更新与回滚
 

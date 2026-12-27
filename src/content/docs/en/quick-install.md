@@ -1,6 +1,6 @@
 ---
 title: Quick Install
-description: Choose Desktop or Docker Compose to install Dibao v0.4.1.
+description: Choose Desktop or Docker Compose to install Dibao v0.4.5.
 ---
 
 ## Desktop Or Docker
@@ -24,7 +24,7 @@ services:
       DIBAO_HOST: 0.0.0.0
       DIBAO_PORT: "8080"
       DIBAO_DATABASE_PATH: /data/dibao.sqlite
-      DIBAO_COOKIE_SECURE: "false"
+      DIBAO_COOKIE_SECURE: "auto"
       DIBAO_SQLITE_JOURNAL_MODE: DELETE
     volumes:
       - ./data:/data
@@ -63,13 +63,8 @@ The repository `compose.yaml` builds a local image and is intended for developme
 
 ## HTTPS And Cookies
 
-For local `localhost` or `127.0.0.1` installs, keep `DIBAO_COOKIE_SECURE=false`. Behind an HTTPS reverse proxy, set:
-
-```yaml
-environment:
-  DIBAO_COOKIE_SECURE: "true"
-```
+Keep `DIBAO_COOKIE_SECURE=auto`. Dibao sets the `Secure` cookie attribute based on the direct connection or the reverse proxy’s `X-Forwarded-Proto` header. For HTTPS connections from the browser, make sure the proxy sets that header to `https`.
 
 ## Background Worker
 
-The v0.4.1 default entrypoint starts both an HTTP process and a separate worker process. The worker handles feed refresh, embeddings, ranking, plugin tasks, and full-content background work. Custom Compose files should keep `DIBAO_SQLITE_JOURNAL_MODE: DELETE` to avoid bind-mount SQLite WAL visibility issues across Docker processes.
+The v0.4.5 default entrypoint starts both an HTTP process and a separate worker process. The worker handles feed refresh, embeddings, ranking, plugin tasks, and full-content background work. Custom Compose files should keep `DIBAO_SQLITE_JOURNAL_MODE: DELETE` to avoid bind-mount SQLite WAL visibility issues across Docker processes.

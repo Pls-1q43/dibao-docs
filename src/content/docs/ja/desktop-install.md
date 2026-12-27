@@ -1,6 +1,6 @@
 ---
 title: デスクトップ版の導入
-description: Dibao v0.4.1 の Windows・macOS 版を導入し、常駐、更新、バックアップと復元を管理します。
+description: Dibao v0.4.5 の Windows・macOS 版を導入し、常駐、更新、バックアップと復元を管理します。
 ---
 
 `v0.4.1` から独立したデスクトップ版を提供しています。実行環境を内蔵し、Node.js、Docker、データベースの別途インストールは不要です。AI は任意設定で、モデルは同梱しません。
@@ -9,13 +9,13 @@ description: Dibao v0.4.1 の Windows・macOS 版を導入し、常駐、更新�
 
 | システム | インストーラー | 手順 |
 | --- | --- | --- |
-| Windows x64 | [EXE](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-win-x64.exe) | 現在のユーザー用にインストーラーを実行します。 |
-| Intel Mac | [x64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-mac-x64.dmg) | DMG を開き、Dibao を「アプリケーション」へ移します。 |
-| Apple Silicon Mac | [arm64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.1/Dibao-0.4.1-mac-arm64.dmg) | DMG を開き、Dibao を「アプリケーション」へ移します。 |
+| Windows x64 | [EXE](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-win-x64.exe) | 現在のユーザー用にインストーラーを実行します。 |
+| Intel Mac | [x64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-x64.dmg) | DMG を開き、Dibao を「アプリケーション」へ移します。 |
+| Apple Silicon Mac | [arm64 DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-arm64.dmg) | DMG を開き、Dibao を「アプリケーション」へ移します。 |
 
-[GitHub Release](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.1) から直接取得でき、Actions の外側 ZIP は不要です。
+[GitHub Release](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.5) から直接取得でき、Actions の外側 ZIP は不要です。
 
-現在のパッケージは未署名です。Windows では不明な発行元の警告、macOS では初回起動の制限が出る場合があります。公式 Release のみを使用し、macOS では「システム設定 → プライバシーとセキュリティ」で確認してください。システムの安全確認を無効にしないでください。組織の管理ポリシーにより起動できない場合もあります。
+Windows のインストーラーには発行者の署名がありません。macOS 版には v0.4.2 から整合性を確認するための署名が付いていますが、Developer ID 署名や Apple の公証はなく、初回起動がブロックされる場合があります。公式 Release のみを使用し、macOS では「システム設定 → プライバシーとセキュリティ」で確認してください。システムの安全確認を無効にしないでください。組織の管理ポリシーにより起動できない場合もあります。
 
 ## 初回設定
 
@@ -29,7 +29,7 @@ description: Dibao v0.4.1 の Windows・macOS 版を導入し、常駐、更新�
 
 ウィンドウを閉じてもフィード取得は継続します。トレイ／メニューバーの `Open Dibao` で再表示し、Quit で完全終了します。
 
-「設定 → このインスタンスについて → ログイン時にバックグラウンドで起動」は初期状態で無効です。有効にすると、ログイン時はリーダーを表示せず常駐します。手動起動やバックアップ／復元後の再起動ではウィンドウを表示します。未署名 macOS 版ではログイン項目の登録が失敗する場合があります。
+「設定 → このアプリについて → ログイン時にバックグラウンドで起動」は初期状態で無効です。macOS ではログイン項目の登録に失敗する場合があります。登録が成功し、設定が有効になると、ログイン時はリーダーを表示せず常駐します。手動起動やバックアップ／復元後の再起動ではウィンドウを表示します。
 
 ## オフライン読書
 
@@ -55,6 +55,14 @@ NAS や遠隔サーバーとの同期ではありません。別環境からの�
 「バックアップと復元」で手動保存、日時による復元ポイント選択、結果確認ができます。確認後に再起動して実行し、復元前に現状も別保存しますが、復元日以降の変更は戻ります。有効な保存がない場合、復元は無効です。
 
 成功した更新前バックアップを直近三件保持し、手動保存と復元前スナップショットは自動削除しません。保存先は本機のみです。別媒体にも保存する場合は完全終了後にルート全体をコピーしてください。SQLite 本体のみのコピーや鍵の省略では不十分です。
+
+## ネットワークプロキシ
+
+v0.4.2 以降、Desktop の「設定 → 基本 → ネットワークプロキシ」で「システムのプロキシを使用」「プロキシを使用しない」「手動設定」を選べます。HTTP、HTTPS、SOCKS5 に対応し、Clash／FlClash で TUN を使わない場合も実際の HTTP／Mixed リスナー（例：`http://127.0.0.1:7890`）を指定できます。
+
+保存後は Provider へのリクエスト、バックグラウンド取得、外部リソース、更新に適用されます。「接続をテスト」はバックグラウンドから Google の HTTPS 204 に接続するだけで、Provider 自身のテストではありません。ローカル読書は常に直接接続し、プロキシが使えない場合もローカルの記事を読めます。OS のプロキシ設定は変更しません。
+
+DNS が `198.18.0.0/15` の Fake-IP を返す場合、Desktop は選択した経路で Cloudflare DoH に実際のパブリックアドレスを問い合わせ、ドメイン名だけを送信します。プライベートネットワークの保護と証明書検証は維持されます。プロキシ認証と SOCKS4 は未対応です。この設定は Desktop にだけ表示され、Docker／Web／PWA には影響しません。
 
 ## 問題への対処
 

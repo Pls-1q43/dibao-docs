@@ -39,4 +39,4 @@ Dibao 使用 Business Source License 1.1（BUSL-1.1），并通过 Additional Us
 
 ## main 分支怎么算？
 
-`main` 是开发版，可能包含 TODO 日期或待发布参数。具体 Release Date、Change Date 和法律快照以对应 release tag 中冻结的 `LICENSE.md` 为准。
+`main` 对应最近一次完整发布。各版本的许可条款以正式标签中的 `LICENSE.md` 为准。[v0.4.5 的 LICENSE.md](https://github.com/Pls-1q43/Dibao/blob/v0.4.5/LICENSE.md) 列明 Release Date 为 2026-12-26，Change Date 为 2030-12-26。

@@ -1,6 +1,6 @@
 ---
 title: 快速安装
-description: 选择 Dibao v0.4.1 桌面版或 Docker Compose 安装。
+description: 选择 Dibao v0.4.5 桌面版或 Docker Compose 安装。
 ---
 
 ## 桌面版与 Docker
@@ -24,7 +24,7 @@ services:
       DIBAO_HOST: 0.0.0.0
       DIBAO_PORT: "8080"
       DIBAO_DATABASE_PATH: /data/dibao.sqlite
-      DIBAO_COOKIE_SECURE: "false"
+      DIBAO_COOKIE_SECURE: "auto"
       DIBAO_SQLITE_JOURNAL_MODE: DELETE
     volumes:
       - ./data:/data
@@ -63,13 +63,8 @@ docker compose up --build -d
 
 ## HTTPS 与 Cookie
 
-本地 `localhost` 或 `127.0.0.1` 可以保持 `DIBAO_COOKIE_SECURE=false`。如果放在 HTTPS 反向代理后面，建议改为：
-
-```yaml
-environment:
-  DIBAO_COOKIE_SECURE: "true"
-```
+保留 `DIBAO_COOKIE_SECURE=auto`。邸报根据直连协议或反向代理传来的 `X-Forwarded-Proto` 决定是否给 Cookie 设置 `Secure`。如果浏览器通过 HTTPS 访问，请确认代理把 `X-Forwarded-Proto` 设为 `https`。
 
 ## 后台 Worker
 
-v0.4.1 默认入口会启动 HTTP 进程和独立 worker 进程。worker 负责 feed refresh、embedding、推荐排序、插件任务和全文抓取相关后台工作。自定义 Compose 文件应保留 `DIBAO_SQLITE_JOURNAL_MODE: DELETE`，以避免 bind mount + SQLite WAL 在多进程 Docker 场景下的可见性问题。
+v0.4.5 默认启动一个 HTTP 进程和一个独立的 Worker 进程。Worker 负责刷新订阅源、生成向量、推荐排序、插件任务和全文抓取。自定义 Compose 文件请保留 `DIBAO_SQLITE_JOURNAL_MODE: DELETE`，避免多个进程通过绑定挂载读写 SQLite 时看不到 WAL 中的更新。

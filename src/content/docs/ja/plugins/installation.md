@@ -1,13 +1,13 @@
 ---
 title: プラグインインストール
-description: Dibao 0.4 の third-party plugin install、update、signature verification、persistence。
+description: Dibao 0.4.5 でサードパーティ製プラグインを導入、更新し、署名と保存先を確認します。
 ---
 
-Last updated: 2026-10-11
+Last updated: 2026-12-27
 
 この文書はサードパーティプラグインをインストールする Dibao 管理者向けです。0.4 では server plugin は独立 Node host process、Web plugin は sandbox iframe で動作します。ただしサードパーティ server plugin は信頼済みローカルコードです。悪意ある任意コードを安全に実行する sandbox ではありません。信頼できる source だけをインストールしてください。
 
-## v0.4.1 の互換性と Desktop
+## v0.4.5 の互換性と Desktop
 
 公式 Daily Brief、Webhook、Full Content Selectors は引き続き `0.1.1` で、互換上限は `<0.5.0` です。公式 Desktop と Docker に同梱します。旧外部プラグインが `<0.4.0` を宣言している場合は `incompatible` になり、作者による検証と互換版の公開が必要です。
 
@@ -15,7 +15,7 @@ Desktop の保存にはプラグインパッケージ、データと鍵を含み
 
 ## 公式プラグインとサードパーティプラグイン
 
-Dibao 0.4.1 には [Daily Brief](/ja/plugins/daily-brief/)、[Webhook](/ja/plugins/webhook/)、[Full Content Selectors](/ja/plugins/full-content/) が公式 Docker image に同梱されています。公式プラグインは .dibao-plugin の upload が不要で、サードパーティプラグインのように uninstall できません。Settings -> Plugins で公式プラグインを探して有効化してください。以下の install 手順はサードパーティプラグイン向けです。
+Dibao 0.4.5 の公式 Docker イメージには [Daily Brief](/ja/plugins/daily-brief/)、[Webhook](/ja/plugins/webhook/)、[Full Content Selectors](/ja/plugins/full-content/) が同梱されています。公式プラグインは `.dibao-plugin` のアップロードが不要で、アンインストールはできません。設定画面のプラグイン一覧から有効にしてください。以下はサードパーティ製プラグインの導入手順です。
 
 ## インストール前の確認
 
@@ -63,7 +63,7 @@ automation では次の API を使えます。
 - `/data/plugins/data/<plugin-id>`
 - SQLite tables: `plugin_installs`, `plugin_capability_grants`, `plugin_settings`, `plugin_kv`, `plugin_migrations`, `plugin_update_checks`, `plugin_secrets`, `plugin_deliveries`
 
-公式 Daily Brief、Webhook、Full Content Selectors は 0.4.1 image から scan されます。サードパーティ plugin は data volume に残ります。
+起動時に 0.4.5 のイメージから Daily Brief、Webhook、Full Content Selectors を読み込みます。サードパーティ製プラグインはデータボリュームに残ります。
 
 ## Update と Rollback
 

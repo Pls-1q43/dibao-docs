@@ -39,4 +39,4 @@ Change Date 前の現在バージョンは OSI の意味でのオープンソー
 
 ## main ブランチはどう扱いますか？
 
-`main` は開発ブランチであり、TODO 日付や未リリースのパラメータを含むことがあります。Release Date、Change Date、法的スナップショットは各 release tag の `LICENSE.md` で固定されます。
+`main` は直近の正式リリースに対応します。各バージョンのライセンス条件は正式タグの `LICENSE.md` で確認してください。[v0.4.5 のライセンス](https://github.com/Pls-1q43/Dibao/blob/v0.4.5/LICENSE.md) では Release Date は 2026-12-26、Change Date は 2030-12-26 です。

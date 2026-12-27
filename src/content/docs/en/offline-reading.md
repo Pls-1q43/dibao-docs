@@ -3,7 +3,7 @@ title: Web And PWA Offline Reading
 description: Prepare Dibao article caches, switch modes explicitly, sync actions, and troubleshoot offline PWA startup.
 ---
 
-Web and PWA offline copies are available from `v0.4.0`; use `v0.4.1` for current installations. Offline reading is off by default and must be enabled separately in each browser or PWA. Settings and cached files do not sync across devices.
+Web and PWA offline copies are available from `v0.4.0`; use `v0.4.5` for current installations. Offline reading is off by default and must be enabled separately in each browser or PWA. Settings and cached files do not sync across devices.
 
 [Desktop](/en/desktop-install/) reads its local database directly. The cache limits and switching workflow below apply to Web and PWA.
 
@@ -37,6 +37,8 @@ Connectivity alone does not force a return online. Open the list's status light 
 ## Actions And Sync
 
 Favorites, likes, read-later changes, read status, and reading progress can be recorded offline. After reconnecting, actions sync before article states and snapshots refresh. Failed actions can be retried. If the session expires, sign in with the same account to continue.
+
+Since v0.4.5, an expired sign-in shows a prompt in the offline status bar with **Sign in and go online** and **Keep reading offline**. Sign in once with the same account to resume syncing pending actions; you do not need to exit offline mode first or clear the cache. If sign-in succeeds but syncing fails, retry syncing directly without re-entering the password.
 
 Sync pending actions before disabling offline reading, clearing caches, or signing out. Cleanup warns about losing unsynced actions. Clearing local copies does not delete server article states.
 

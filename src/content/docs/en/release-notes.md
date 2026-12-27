@@ -1,7 +1,81 @@
 ---
 title: Release Notes
-description: Dibao v0.4.1, v0.4.0, and historical release notes.
+description: Dibao v0.4.5, v0.4.2, v0.4.1, and historical release notes.
 ---
+
+## v0.4.5
+
+Release date: 2026-12-26
+
+GitHub Release: [Dibao v0.4.5](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.5)
+
+Don’t break anything. Make it twice as fast.
+
+“Twice as fast” was the original goal, not a promise of a 100% speedup across the site or for every action. In v0.4.5, articles open sooner and reading progress is saved more reliably while feeds refresh and recommendations are reranked.
+
+### Reading performance
+
+On December 24, 2026, we compiled the v0.4.2 release tag (`1f444864`) and 0.4.5 development build 4 (`94c07b6c`) in production mode on the same machine with the same dependencies. We limited the server to one CPU core and 1 GiB of memory, throttled Chrome’s CPU by 4× and disabled caching. Both builds started from the same snapshot of 20,000 synthetic articles across 107 feeds. Each ran two batches of 20 rounds with the same 80 new articles refreshed in the background per batch.
+
+P50 and P95 are the 20th and 38th fastest of 40 observations. Ratios (old ÷ new) and time reductions (1 − new ÷ old) use unrounded times.
+
+On small screens, scroll the table sideways to see all five columns.
+
+| <span style="display:inline-block;min-width:11em">Metric (P50)</span> | v0.4.2 release | 0.4.5 dev build 4 | Time saved | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Home navigation to first clickable recommendation | 3,611 ms | 634 ms | 82.5% | 5.7× |
+| First click to first paragraph | 1,795 ms | 126 ms | 93.0% | 14.2× |
+| Second click to first paragraph after returning to the list | 141 ms | 77 ms | 45.7% | 1.8× |
+| Browser receives all 50 recommendations | 1,560 ms | 50 ms | 96.8% | 31.1× |
+| Home recommendations (server) | 92 ms | 39 ms | 58.0% | 2.4× |
+| Latest articles (server) | 176 ms | 23 ms | 86.9% | 7.6× |
+| Start a recommendation session (server) | 91 ms | 40 ms | 55.8% | 2.3× |
+
+The first recommendation was clickable within one second in 36 of 40 runs, up from 0. In this test, both builds served personalized results and all 80 article opens per build were recorded accurately. The 31.1× ratio covers one browser request for 50 recommendations, including queueing and transfer — not the whole site. The last three rows measure server work only and should not be added to the first four.
+
+At P95, time to the first clickable recommendation fell from 4.31 s to 1.04 s. Two waits got longer: server time for home recommendations rose from 137 to 154 ms at P95, and the time from receiving the list to the first clickable recommendation rose from 124.3 to 171.6 ms. In a separate ~92,000-article test, v0.4.2 hit the 22-second timeout in its first two rounds and was stopped; those timeouts are not included in the ratios. This was a local synthetic comparison, not the final installers or a physical NAS.
+
+### Other changes
+
+- **First open and long reading.** After an idle period, sign-in checks and the first screen come first. Feed refreshes are batched and yield to opening articles, saving favorites and recording progress; recommendations keep reranking while new articles arrive. Search now respects the submitted scope. If Dibao cannot record an article open or save progress, it says so.
+- **Wide desktop.** Keep the default three columns, collapse the sidebar, or switch to a centered immersive view. Move between the previous and next article and press Esc to return to the list with the selected article and scroll position intact.
+- **Feeds that change article identifiers.** When the same feed changes an article’s GUID but keeps its canonical URL, the original article keeps its read and favorite state. If the GUID and URL point to two different existing articles, that entry is skipped while the rest of the batch continues.
+- **Expired PWA sessions.** You can still read offline copies. Back online, signing in with the same account resumes syncing pending actions without clearing caches or reinstalling.
+
+### Upgrade impact
+
+From **v0.4.2 to v0.4.5**, `028_reader_access.sql` adds six read-access indexes; existing embeddings are not recomputed. Older versions apply all pending migrations automatically. Before upgrading, sync offline actions on every device, stop the old container or quit the desktop app, and back up the complete data directory. To roll back, stop the new version, save the current data separately, restore the pre-upgrade backup to a clean directory or new volume, and never open the newer database directly with an old version.
+
+- [Windows x64 EXE](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-win-x64.exe)
+- [macOS Intel DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-x64.dmg)
+- [macOS Apple Silicon DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.5/Dibao-0.4.5-mac-arm64.dmg)
+- Docker: `ghcr.io/pls-1q43/dibao:v0.4.5`, for `linux/amd64` and `linux/arm64`.
+
+Windows installers are not publisher-signed; macOS builds have an integrity signature but no Developer ID signature or notarization, and the OS may still block them. See [desktop installation](/en/desktop-install/) for install and proxy details and [backup and upgrade](/en/backup-upgrade/) for Docker upgrades.
+
+## v0.4.2
+
+Release date: 2026-10-12
+
+GitHub Release: [Dibao v0.4.2](https://github.com/Pls-1q43/Dibao/releases/tag/v0.4.2)
+
+v0.4.2 adds independent desktop proxy settings and fixes the macOS package resource-signature error, Fake-IP article-fetch failures, and re-login problems reported by some Windows users. Docker, Web and PWA keep their existing deployment model.
+
+### New and fixed
+
+- **Desktop network proxy.** Settings > Basic > Network Proxy offers Use system proxy, No proxy and Manual configuration with HTTP, HTTPS and SOCKS5 support. Without TUN, enter Clash/FlClash's actual HTTP/Mixed listener. Saving applies immediately to background fetching, AI, external resources and updates, with a separate connection test; it does not change OS proxy settings.
+- **macOS package integrity signature.** Final apps and bundled runtime components are re-signed for integrity. These are not Apple Developer ID signatures or notarization, so first launch may still be blocked.
+- **Fake-IP article fetching.** On a Fake-IP in `198.18.0.0/15`, Desktop queries real addresses through Cloudflare DoH on the selected route and sends only the domain; private addresses, unsafe redirects and invalid certificates stay blocked.
+- **Login after logout.** Desktop no longer depends on PWA caches or legacy offline logout markers; local accounts work even when cache storage is restricted.
+
+### Downloads and upgrade
+
+- [Windows x64 EXE](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.2/Dibao-0.4.2-win-x64.exe)
+- [Intel Mac DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.2/Dibao-0.4.2-mac-x64.dmg)
+- [Apple Silicon Mac DMG](https://github.com/Pls-1q43/Dibao/releases/download/v0.4.2/Dibao-0.4.2-mac-arm64.dmg)
+- Docker: `ghcr.io/pls-1q43/dibao:v0.4.2`, for `linux/amd64` and `linux/arm64`.
+
+From **v0.4.1 to v0.4.2**, there are no new SQL migrations, mandatory derived-data upgrades, or embedding recomputation. Proxy authentication and SOCKS4 remain unsupported.
 
 ## v0.4.1
 
